@@ -1,5 +1,17 @@
-# 说明
+# py_menu
 大多数商业化软件产品一般会通过实现 GUI(Graphical User Interface) 或者 TUI(Text-based User Interface/Textual User Interface/Terminal User Interface) 来降低软件的使用难度
+
+<!-- vim-markdown-toc GFM -->
+
+* [1 简介](#1-简介)
+    * [1.1 newt](#11-newt)
+    * [1.2 python snack 库](#12-python-snack-库)
+* [2 snack](#2-snack)
+    * [2.1 环境](#21-环境)
+    * [2.2 在 screen 模式下发生段错误](#22-在-screen-模式下发生段错误)
+    * [2.3 项目中 `tools/install_lib.sh` 说明](#23-项目中-toolsinstall_libsh-说明)
+
+<!-- vim-markdown-toc -->
 
 ## 1 简介
 
@@ -130,17 +142,31 @@ int main(void) {
 ```
 gcc -o newtdemo newtdemo.c -lnewt
 ```
+### 1.2 python snack 库
+
 官方 newt 库中还提供了 Python 封装库，名称为 snack 。具体用法和 C 库类似，官方也提供了两个示例：
 
 > * https://pagure.io/newt/blob/master/f/peanuts.py
 > * https://pagure.io/newt/blob/master/f/popcorn.py
 
 ## 2 snack
-### 2.1 在 screen 模式下发生段错误
+
+### 2.1 环境
+
+Centos 6.X 以上可以直接使用
+
+如果是想在 Centos 低版本上使用，需要做以下步骤:(因为需要升级 glibc 所以不建议操作)
+
+> * (1) 拷贝 Centos6.X _snackmodule.so 到 mylib 目录
+> * (2) export LD_LIBRARY_PATH=XXX/tools/w_lib64/
+> * (3) 升级 glibc 到 2.4 以上(有风险)
+
+### 2.2 在 screen 模式下发生段错误
 
 screen 模式，无法对 snack 类重新实例化导致。
 
-### 2.2 项目中 `tools/install_lib.sh` 说明
+### 2.3 项目中 `tools/install_lib.sh` 说明
 
 执行此脚本时会检测是否有`libnewt.so.0.52` 和 `libslang.so.2` 文件，如果没有则进行拷贝，拷贝的库为 centos 6.5 系统的库文件
 
+备注: Centos6.x 及以上系统时无需操作
