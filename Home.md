@@ -1,4 +1,4 @@
-# py_menu
+# snack 前世今生
 大多数商业化软件产品一般会通过实现 GUI(Graphical User Interface) 或者 TUI(Text-based User Interface/Textual User Interface/Terminal User Interface) 来降低软件的使用难度
 
 <!-- vim-markdown-toc GFM -->
