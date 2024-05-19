@@ -157,9 +157,7 @@ Centos 6.X 以上可以直接使用
 
 如果是想在 Centos 低版本上使用，需要做以下步骤:(因为需要升级 glibc 所以不建议操作)
 
-> * (1) 拷贝 Centos6.X _snackmodule.so 到 mylib 目录
-> * (2) export LD_LIBRARY_PATH=XXX/tools/w_lib64/
-> * (3) 升级 glibc 到 2.4 以上(有风险)
+升级 glibc 到 2.4 以上(有风险)
 
 ### 2.2 在 screen 模式下发生段错误
 
