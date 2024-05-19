@@ -10,6 +10,7 @@
     * [2.1 环境](#21-环境)
     * [2.2 在 screen 模式下发生段错误](#22-在-screen-模式下发生段错误)
     * [2.3 项目中 `tools/install_lib.sh` 说明](#23-项目中-toolsinstall_libsh-说明)
+* [3 本仓库依赖的 snack 版本](#3-本仓库依赖的-snack-版本)
 
 <!-- vim-markdown-toc -->
 
@@ -168,3 +169,15 @@ screen 模式，无法对 snack 类重新实例化导致。
 执行此脚本时会检测是否有`libnewt.so.0.52` 和 `libslang.so.2` 文件，如果没有则进行拷贝，拷贝的库为 centos 6.5 系统的库文件
 
 备注: Centos6.x 及以上系统时无需操作
+
+## 3 本仓库依赖的 snack 版本
+
+> 使用的 Centos7.6 下的 snack（2014 年）
+```
+$ cd /usr/lib64/python2.7/site-packages
+$ ll | grep snack 
+-rwxr-xr-x 1 root root  40904 Jun 10  2014 _snackmodule.so
+-rw-r--r-- 1 root root  30957 Jun 10  2014 snack.py
+```
+
+在 centos6.X 上也是可以运行的
